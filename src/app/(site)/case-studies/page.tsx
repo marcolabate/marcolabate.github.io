@@ -1,38 +1,46 @@
-import type { Metadata } from 'next';
-import { Container } from '@/components/ui/Container';
-import { PageHeader } from '@/components/sections';
-import { Reveal } from '@/components/motion/Reveal';
-import { CaseStudyCard } from '@/components/case-studies/CaseStudyCard';
+import { ArrowUpRight } from 'lucide-react';
 import { caseStudies } from '@/data/caseStudies';
+import { ClosingBand, PageLead } from '@/components/editorial/EditorialPrimitives';
 import { pageMeta } from '@/lib/site';
+import styles from '@/components/case-studies/caseStudies.module.css';
 
-export const metadata: Metadata = pageMeta({
- title: 'QA Case Studies',
- description: 'QA methodology pieces and applied exercises: risk-based testing, live patch monitoring, progression balance, UI/UX guidance and multiplayer regression.',
- path: '/case-studies/'
+export const metadata = pageMeta({
+  title: 'Methodology Archive',
+  description:
+    'Standalone QA methodology notes and applied exercises by Marco Labate, separate from professional project case studies.',
+  path: '/case-studies/',
 });
 
-export default function CaseStudies() {
- return (
-  <>
-   <PageHeader eyebrow="Case Studies" title="QA Case Studies">
-    <p>Methodology pieces and applied exercises showing how I structure coverage, exploratory testing and reporting across gameplay systems, live updates, player guidance, progression and multiplayer. Each is clearly labeled and based on public information or hypothetical scenarios, not a disclosure of confidential project work.</p>
-   </PageHeader>
-   <section className="py-12 sm:py-16">
-    <Container>
-     <div className="grid gap-6 md:grid-cols-2">
-      {caseStudies.map((caseStudy, index) => (
-       <Reveal
-        key={caseStudy.slug}
-        delay={index * 70}
-        className={`h-full ${index === 0 ? 'md:col-span-2' : ''}`}
-       >
-        <CaseStudyCard caseStudy={caseStudy} />
-       </Reveal>
-      ))}
-     </div>
-    </Container>
-   </section>
-  </>
- );
+export default function CaseStudiesArchivePage() {
+  return (
+    <>
+      <PageLead title="Methodology archive." backHref="/qa-evidence/" backLabel="Back to QA evidence">
+        <p>
+          Standalone applied exercises and QA methodology notes, kept distinct from credited professional engagements.
+        </p>
+      </PageLead>
+
+      <section className="page-section">
+        <div className="shell">
+          <div className={styles.archiveGrid}>
+            {caseStudies.map((study) => (
+              <article key={study.slug} className={styles.archiveCard}>
+                <p className={styles.archiveMeta}>{study.kind}</p>
+                <h2 className={styles.archiveTitle}>{study.title}</h2>
+                <p className={styles.archiveBody}>{study.description}</p>
+                <div className={styles.archiveFooter}>
+                  <a href={`/case-studies/${study.slug}/`} className="text-action focus-ring">
+                    <span>Read methodology note</span>
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ClosingBand />
+    </>
+  );
 }

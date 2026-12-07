@@ -1,55 +1,117 @@
-import type { Metadata } from 'next';
-import { Container } from '@/components/ui/Container';
-import { Card } from '@/components/ui/Card';
-import { PageHeader, SkillsGrid, Timeline } from '@/components/sections';
-import { Reveal } from '@/components/motion/Reveal';
-import { Badge } from '@/components/ui/Badge';
-import { pageMeta } from '@/lib/site';
+import { ArrowUpRight, Download } from 'lucide-react';
+import { timeline } from '@/data/timeline';
+import { certifications } from '@/data/certifications';
+import { ClosingBand, PageLead } from '@/components/editorial/EditorialPrimitives';
+import { pageMeta, publicCvPath, publicCvDownloadName } from '@/lib/site';
 
-export const metadata: Metadata = pageMeta({
- title: 'About',
- description: 'Marco Labate, Senior Game QA / DevQA Analyst and Software QA Consultant with 10+ years across Game QA, DevQA, UAT and SQL-based software validation.',
- path: '/about/'
+export const metadata = pageMeta({
+  title: 'About',
+  description:
+    'Marco Labate: Senior QA Analyst specializing in embedded Game QA, feature investigation, and regression, with 10+ years across games and software.',
+  path: '/about/',
 });
 
-export default function About(){
- return <>
-  <PageHeader eyebrow="About" title="Marco Labate — working alongside development teams.">
-   <p>I'm a Senior Game QA / Embedded DevQA Analyst with 10+ years in QA. I currently support RuneScape: Dragonwilds with Jagex via DAQA, working remotely from Italy.</p>
-  </PageHeader>
-  <section className="py-16">
-   <Container>
-    <Reveal>
-     <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-secondary">
-      <p>I work with evolving features: understanding the intended experience, exploring what players might do differently, and checking how changes affect connected systems. I share reproducible evidence, blockers and uncertainty with QA, production and developers so the team can act while there is still time to adjust.</p>
-      <p className="border-l-2 border-cyan pl-5 font-medium text-primary">I approach games both as a tester and as a player. A good bug report should be actionable, but good QA also explains why an issue matters inside the real experience: controls, pacing, progression, feedback, clarity and player trust.</p>
-     </div>
-    </Reveal>
+export default function AboutPage() {
+  const recentFirst = timeline.toReversed();
 
-    <Reveal className="mt-12">
-     <h2 className="text-3xl font-bold text-primary">Professional timeline</h2>
-     <p className="mt-3 max-w-3xl leading-relaxed text-secondary">Where the 10+ years and 100+ game titles/projects come from. Recent featured projects are credited under DAQA; earlier high-volume outsourced work spans many titles not individually listed here.</p>
-    </Reveal>
-    <div className="mt-6 max-w-3xl"><Timeline/></div>
+  return (
+    <>
+      <PageLead title="Close to development. Clear on risk." backHref="/" backLabel="Back to story">
+        <p>
+          I am Marco Labate, a Senior QA Analyst based in Italy with over ten years across game testing and enterprise software quality assurance.
+        </p>
+      </PageLead>
 
-    <div className="mt-12 grid gap-8 lg:grid-cols-2">
-     <Reveal className="h-full"><Card interactive className="h-full"><h2 className="text-2xl font-bold text-primary">Who I am</h2><p className="mt-4 leading-relaxed text-secondary">My background spans large-scale outsourced game testing, localization, embedded development support and enterprise systems. That range helps me connect a player-facing symptom to the workflow or state behind it.</p></Card></Reveal>
-     <Reveal delay={80} className="h-full"><Card interactive className="h-full"><h2 className="text-2xl font-bold text-primary">How I test</h2><p className="mt-4 leading-relaxed text-secondary">I establish the intended path, then vary action order, interrupt transitions and revisit earlier states. When a fix lands, I repeat the original reproduction and check connected flows for side effects.</p></Card></Reveal>
-     <Reveal delay={160} className="h-full"><Card interactive className="h-full"><h2 className="text-2xl font-bold text-primary">Why games matter</h2><p className="mt-4 leading-relaxed text-secondary">Game QA requires game literacy. Understanding progression, combat feel, readability, onboarding, systems friction and long-term engagement makes testing sharper and more useful.</p></Card></Reveal>
-     <Reveal delay={240} className="h-full"><Card interactive className="h-full"><h2 className="text-2xl font-bold text-primary">Software QA mindset</h2><p className="mt-4 leading-relaxed text-secondary">My software QA work strengthens my game QA practice: requirements validation, test case design, UAT, SQL checks, XML validation, logs, workflow states and defect lifecycle management.</p></Card></Reveal>
-    </div>
+      <section className="page-section">
+        <div className="shell editorial-split">
+          <div className="prose-stack">
+            <h2 className="section-heading">How I work inside a team</h2>
+            <p>
+              My focus is embedded Game QA: following features while they are still moving, investigating elusive defects, and verifying fixes across neighboring systems. My contribution to RuneScape: Dragonwilds is delivered via DAQA as part of the broader development and QA effort.
+            </p>
+            <p>
+              I do my best work in teams where QA is part of the daily engineering and design conversation. I make observations reproducible, frame blockers through player impact, and keep regression coverage aligned with every build change.
+            </p>
+            <p>
+              Enterprise UAT and SQL validation across banking and finance reinforced that mindset. I look past the visible UI symptom, compare system states directly, and bring evidence that helps developers narrow what to inspect next.
+            </p>
+            <div style={{ paddingTop: '0.5rem' }}>
+              <a href="/projects/runescape-dragonwilds/" className="text-action focus-ring">
+                <span>Explore the Dragonwilds case study</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
 
-    <Reveal><h2 className="mt-16 text-3xl font-bold text-primary">Tools and technologies</h2></Reveal>
-    <div className="mt-8"><SkillsGrid/></div>
+          <aside className="surface-panel">
+            <h3>What teams can expect</h3>
+            <ul className="editorial-list" style={{ marginTop: '1rem' }}>
+              <li>Reproduction steps with enough state and environment context to act immediately.</li>
+              <li>Risk-based coverage shaped by player impact and feature dependencies.</li>
+              <li>Clean separation between verified facts, open hypotheses, and recommendations.</li>
+              <li>Calm, concise QA updates that surface blockers and residual uncertainty early.</li>
+            </ul>
+            <div style={{ marginTop: '1.75rem', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.25rem' }}>
+              <a href={publicCvPath} download={publicCvDownloadName} className="text-action focus-ring">
+                <Download size={16} aria-hidden="true" />
+                <span>Download public CV (PDF)</span>
+              </a>
+              <a href="/certifications/" className="text-action-muted focus-ring">
+                <span>View verified certifications ({certifications.length})</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <a href="/skills/" className="text-action-muted focus-ring">
+                <span>View full QA capabilities</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
 
-    <Reveal className="mt-16"><h2 className="text-2xl font-bold text-primary">Game literacy and design interests</h2><p className="mt-3 max-w-3xl leading-relaxed text-secondary">Beyond credited work, broad play experience informs how I evaluate player expectations, usability, pacing, onboarding, genre conventions, readability, combat feedback, multiplayer friction and player-facing quality.</p></Reveal>
-    <div className="mt-6 grid gap-5 lg:grid-cols-2">
-     <Reveal className="h-full"><Card interactive className="h-full"><h3 className="text-xl font-bold text-primary">Live worlds and long-term systems</h3><p className="mt-3 text-sm leading-relaxed text-secondary">MMOs and live games shaped the way I look at progression, onboarding, recurring content, player routines, social friction and long-term quality.</p><div className="mt-4 flex flex-wrap gap-2"><Badge>Final Fantasy XIV</Badge><Badge>World of Warcraft</Badge><Badge>No Man's Sky</Badge></div></Card></Reveal>
-     <Reveal delay={80} className="h-full"><Card interactive className="h-full"><h3 className="text-xl font-bold text-primary">Story, characters and emotional impact</h3><p className="mt-3 text-sm leading-relaxed text-secondary">Narrative-heavy games shaped my attention to tone, character motivation, pacing, memorable moments and the way players emotionally attach to a world.</p><div className="mt-4 flex flex-wrap gap-2"><Badge>Kingdom Hearts</Badge><Badge>Final Fantasy VIII</Badge><Badge>Final Fantasy IX</Badge><Badge>Final Fantasy VI</Badge><Badge>Red Dead Redemption</Badge></div></Card></Reveal>
-     <Reveal delay={160} className="h-full"><Card interactive className="h-full"><h3 className="text-xl font-bold text-primary">Visual identity and atmosphere</h3><p className="mt-3 text-sm leading-relaxed text-secondary">Strong art direction and atmosphere influence how I look at readability, composition, mood, visual feedback and whether a game world feels coherent.</p><div className="mt-4 flex flex-wrap gap-2"><Badge>Okami</Badge><Badge>El Shaddai: Ascension of the Metatron</Badge><Badge>The Elder Scrolls V: Skyrim</Badge><Badge>Tomba! 2</Badge></div></Card></Reveal>
-     <Reveal delay={240} className="h-full"><Card interactive className="h-full"><h3 className="text-xl font-bold text-primary">Combat, systems and multiplayer feel</h3><p className="mt-3 text-sm leading-relaxed text-secondary">System-driven games shaped how I look at combat readability, feedback, balance, friction, encounter flow, multiplayer clarity and mechanical consistency.</p><div className="mt-4 flex flex-wrap gap-2"><Badge>For Honor</Badge><Badge>Team Fortress 2</Badge><Badge>Elden Ring</Badge><Badge>Vampire Survivors</Badge><Badge>Civilization V</Badge><Badge>Final Fantasy XIII</Badge><Badge>Enslaved: Odyssey to the West</Badge><Badge>Star Fox Adventures</Badge></div></Card></Reveal>
-    </div>
-   </Container>
-  </section>
- </>;
+      <section className="page-section-alt" aria-labelledby="career-history-heading">
+        <div className="shell">
+          <h2 id="career-history-heading" className="section-heading">
+            Career timeline
+          </h2>
+          <ol
+            style={{
+              listStyle: 'none',
+              margin: '2rem 0 0',
+              padding: 0,
+              borderTop: '1px solid var(--border)',
+            }}
+          >
+            {recentFirst.map((entry) => (
+              <li
+                key={entry.org}
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 14rem), 1fr))',
+                  gap: '1rem 2rem',
+                  paddingBlock: '1.75rem',
+                  borderBottom: '1px solid var(--border)',
+                }}
+              >
+                <div>
+                  <p className="tabular" style={{ fontSize: 'var(--text-sm)', color: 'var(--accent)', fontWeight: 600 }}>
+                    {entry.period}
+                  </p>
+                  <h3 style={{ marginTop: '0.35rem', fontSize: 'var(--text-body)', fontWeight: 700 }}>
+                    {entry.org}
+                  </h3>
+                  <p style={{ marginTop: '0.25rem', fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
+                    {entry.title}
+                  </p>
+                </div>
+                <p className="prose-stack">{entry.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <ClosingBand />
+    </>
+  );
 }

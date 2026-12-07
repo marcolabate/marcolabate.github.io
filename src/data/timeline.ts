@@ -2,6 +2,7 @@ export type TimelineEntry = {
  period: string;
  org: string;
  title: string;
+ shortTitle?: string;
  detail: string;
 };
 
@@ -19,12 +20,14 @@ export const timeline: TimelineEntry[] = [
   period: '2020 – Present',
   org: 'DAQA',
   title: 'Project-based Game QA / Embedded DevQA',
+  shortTitle: 'Game QA / Embedded DevQA',
   detail: 'Focus testing and playtesting with DAQA, an external QA partner, covering 30+ titles across publishers and genres and expanding into embedded DevQA on RuneScape: Dragonwilds (Jagex) from 2025.'
  },
  {
   period: '2023 – Present',
   org: 'IBM · Kosmoy · TXT Group',
   title: 'UAT, Regression & Data Validation',
+  shortTitle: 'Software QA',
   detail: 'Software QA across banking, finance, enterprise and AI-platform environments for clients including BPER Banca and Edenred, covering UAT, regression, requirements validation, test case design, defect verification, SQL/data checks, XML validation and backend data investigation.'
  }
 ];

@@ -1,3 +1,5 @@
-import { Home } from '@/components/sections';
+import { HomePage } from '@/components/home/HomePage';
 
-export default function Page(){return <Home/>}
+export default function Page() {
+  return <HomePage />;
+}

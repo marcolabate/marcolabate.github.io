@@ -1,101 +1,146 @@
-import type { Metadata } from 'next';
-import { Container } from '@/components/ui/Container';
-import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
-import { PageHeader } from '@/components/sections';
-import { Reveal } from '@/components/motion/Reveal';
-import { CompanyLogo } from '@/components/software-qa/CompanyLogo';
 import { softwareQaExperience, softwareQaSections } from '@/data/softwareQa';
-import { pageMeta, publicCvDownloadName, publicCvPath } from '@/lib/site';
+import {
+  ClosingBand,
+  EditorialTable,
+  MetadataStrip,
+  PageLead,
+  StepSequence,
+} from '@/components/editorial/EditorialPrimitives';
+import { pageMeta } from '@/lib/site';
+import styles from '@/components/case-studies/caseStudies.module.css';
 
-export const metadata: Metadata = pageMeta({
- title: 'Software QA Experience',
- description: 'Software QA experience across UAT, regression, SQL validation, enterprise workflows, defect analysis, and stakeholder communication.',
- path: '/beyond-game-qa/'
+export const metadata = pageMeta({
+  title: 'Enterprise Software QA',
+  description:
+    'UAT, Oracle SQL, PL/SQL, XML, and Agile QA process building across banking, finance, and AI platforms.',
+  path: '/beyond-game-qa/',
 });
 
-export default function BeyondGameQa(){
- return <>
-  <PageHeader eyebrow="Software QA" title="Software QA experience">
-   <p className="text-xl font-medium text-primary">Structured Software QA experience across UAT, finance, banking, data validation and enterprise workflows.</p>
-   <p className="mt-4">My Software QA background adds depth to how I approach quality: requirement analysis, regression risk, SQL-based investigation, documentation, stakeholder communication and release confidence.</p>
-  </PageHeader>
-  <section className="section-glow py-12 sm:py-14">
-   <Container>
-    <Reveal>
-     <h2 className="text-3xl font-bold text-primary">Selected Software QA Experience</h2>
-     <p className="mt-3 max-w-3xl text-secondary">A selection of recent Software QA engagements focused on UAT, regression coverage, SQL validation, defect analysis, QA ownership and stakeholder-facing quality support. Current work is delivered on a freelance / consulting basis, which is why some engagements run concurrently. I remain open to long-term roles.</p>
-    </Reveal>
-    <div className="mt-7 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-     {softwareQaExperience.map((experience,index)=><Reveal key={experience.companyName} delay={index*90} className="h-full">
-      <Card interactive className="flex h-full flex-col">
-       <div className="grid-bg relative mb-5 flex h-28 items-center justify-center overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-cyan/10 via-section/60 to-violet/10 p-3">
-        <div className="absolute right-4 top-4 h-14 w-14 rounded-full border border-cyan/20 bg-cyan/10 blur-xl" aria-hidden="true"/>
-        <div className="relative h-full w-full">
-         <CompanyLogo companyName={experience.companyName} logoSrc={experience.logoSrc} logoAlt={experience.logoAlt} fallbackInitials={experience.fallbackInitials}/>
+export default function BeyondGameQaPage() {
+  return (
+    <>
+      <PageLead title="Follow the workflow. Verify the data." backHref="/" backLabel="Back to story">
+        <p>
+          Enterprise software QA strengthens the exact habits I bring back to game development: question state, test boundaries, and compare visible behavior with underlying data.
+        </p>
+      </PageLead>
+
+      <section className="page-section">
+        <div className="shell">
+          <MetadataStrip
+            items={[
+              { label: 'Industries', value: 'Banking, finance, and AI platforms' },
+              { label: 'Roles', value: 'QA Consultant and Senior QA Consultant' },
+              { label: 'Platforms', value: 'Mobile, web, and enterprise workflows' },
+              { label: 'Technical checks', value: 'UAT, Oracle SQL, PL/SQL, XML, logs' },
+            ]}
+          />
+
+          <div style={{ marginTop: '3rem' }}>
+            <h2 className="section-heading">Consulting engagements</h2>
+            <div className={styles.gridThree} style={{ marginTop: '2rem' }}>
+              {softwareQaExperience.map((exp) => (
+                <article key={exp.companyName} className="surface-panel">
+                  <div className={styles.logoRow}>
+                    <div className={styles.companyLogoBox}>
+                      <img src={exp.logoSrc} alt={exp.logoAlt} loading="lazy" />
+                    </div>
+                    <span className="tabular" style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
+                      {exp.date}
+                    </span>
+                  </div>
+                  <h3>{exp.companyName}</h3>
+                  <p style={{ color: 'var(--accent)', fontSize: 'var(--text-sm)', fontWeight: 600, marginBottom: '0.75rem' }}>
+                    {exp.role}
+                  </p>
+                  <p>{exp.description}</p>
+                  <ul className="editorial-list" style={{ marginTop: '1rem' }}>
+                    {exp.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
-       </div>
-       <p className="text-xs font-semibold uppercase tracking-[.2em] text-cyan">{experience.date}</p>
-       <h3 className="mt-2 text-2xl font-bold text-primary">{experience.companyName}</h3>
-       <p className="mt-1 font-semibold text-secondary">{experience.role}</p>
-       <p className="mt-1 text-sm text-muted">{experience.engagementType}</p>
-       <div className="mt-4 flex flex-wrap gap-2">{experience.tags.map(tag=><Badge key={tag}>{tag}</Badge>)}</div>
-       <p className="mt-5 leading-relaxed text-secondary">{experience.description}</p>
-       <ul className="mt-5 space-y-2 border-t border-line pt-5 text-sm text-secondary">
-        {experience.bullets.map(detail=><li key={detail} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" aria-hidden="true"/><span>{detail}</span></li>)}
-       </ul>
-      </Card>
-     </Reveal>)}
-    </div>
-   </Container>
-  </section>
-  <section className="section-glow py-12 sm:py-16">
-   <Container>
-    <div className="grid gap-6 lg:grid-cols-2">
-     {softwareQaSections.map((section,index)=><Reveal key={section.title} delay={index*70} className="h-full">
-      <Card interactive className="h-full">
-       <p className="text-xs font-semibold uppercase tracking-[.25em] text-cyan">0{index+1}</p>
-       <h2 className="mt-3 text-2xl font-bold text-primary">{section.title}</h2>
-       <p className="mt-4 leading-relaxed text-secondary">{section.description}</p>
-       <ul className="mt-5 grid gap-2 border-t border-line pt-5 text-sm text-secondary sm:grid-cols-2">
-        {section.points.map(point=><li key={point} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" aria-hidden="true"/><span>{point}</span></li>)}
-       </ul>
-      </Card>
-     </Reveal>)}
-    </div>
-   </Container>
-  </section>
-  <section className="border-y border-line bg-section/60 py-12 sm:py-14">
-   <Container>
-    <Reveal>
-     <div className="grid gap-6 lg:grid-cols-[.7fr_1.3fr] lg:items-start">
-      <div>
-       <p className="text-sm font-semibold uppercase tracking-[.3em] text-cyan">Connected practice</p>
-       <h2 className="mt-4 text-3xl font-bold tracking-tight text-primary">How this supports my Game QA work</h2>
-      </div>
-      <p className="text-lg leading-relaxed text-secondary">This background makes my Game QA work more structured. It helps me investigate gameplay issues with stronger evidence, write clearer reproduction steps, assess regression risk more effectively and understand how quality decisions affect developers, producers, stakeholders and players.</p>
-     </div>
-    </Reveal>
-   </Container>
-  </section>
-  <section className="py-12 sm:py-16">
-   <Container>
-    <Reveal>
-     <Card className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-      <div className="max-w-2xl">
-       <p className="text-sm font-semibold uppercase tracking-[.3em] text-cyan">Software QA support</p>
-       <h2 className="mt-3 text-3xl font-bold text-primary">Need structured QA support beyond games?</h2>
-       <p className="mt-3 text-secondary">Available for Software QA, UAT, regression testing, SQL validation, defect analysis and QA process support across remote teams.</p>
-       <p className="mt-3 text-sm text-muted">Public CV version available for recruiters and hiring teams.</p>
-      </div>
-      <div className="flex shrink-0 flex-wrap gap-3">
-       <Button href="/contact/">Contact Marco</Button>
-       <Button href={publicCvPath} variant="secondary" download={publicCvDownloadName}>Download CV</Button>
-      </div>
-     </Card>
-    </Reveal>
-   </Container>
-  </section>
- </>;
+      </section>
+
+      <section className="page-section-alt" aria-labelledby="pillars-heading">
+        <div className="shell">
+          <h2 id="pillars-heading" className="section-heading">
+            Four transferable QA pillars
+          </h2>
+          <div className="editorial-split" style={{ marginTop: '2rem' }}>
+            {softwareQaSections.map((sec) => (
+              <div key={sec.title} className="surface-panel">
+                <h3>{sec.title}</h3>
+                <p>{sec.description}</p>
+                <ul className="editorial-list" style={{ marginTop: '1rem' }}>
+                  {sec.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="page-section" aria-labelledby="worked-uat-heading">
+        <div className="shell">
+          <h2 id="worked-uat-heading" className="section-heading">
+            Invoice processing: a success message is only one signal.
+          </h2>
+          <p className="hairline-callout" style={{ marginTop: '1.5rem' }}>
+            <strong>Illustrative UAT walkthrough:</strong> Reconstructed with dummy data and a generic workflow to demonstrate validation technique. This is not a client incident or confidential record.
+          </p>
+
+          <div className="editorial-split" style={{ marginTop: '2rem' }}>
+            <div className={`surface-panel ${styles.outcomePanel}`}>
+              <h3>Outcome to establish</h3>
+              <p>
+                Confirm whether an accepted invoice reaches the expected workflow state and persists exactly the intended accounting records without silent corruption.
+              </p>
+            </div>
+            <div className="surface-panel">
+              <h3>Quality risk</h3>
+              <p>
+                Malformed XML, duplicate submissions, or interrupted requests can leave the UI reporting success while downstream financial records diverge.
+              </p>
+            </div>
+          </div>
+
+          <div style={{ marginTop: '2rem' }}>
+            <StepSequence
+              steps={[
+                'Clarify the business rule',
+                'Define valid and edge conditions',
+                'Vary valid and malformed XML payloads',
+                'Repeat duplicate and interrupted requests',
+                'Compare UI, logs, and SQL table states',
+                'Verify downstream accounting flows',
+              ]}
+            />
+          </div>
+
+          <div style={{ marginTop: '2rem' }}>
+            <EditorialTable
+              caption="Reconstructed UAT matrix (dummy data only)"
+              headers={['Condition', 'Expected behavior to agree', 'Evidence layers compared']}
+              rows={[
+                ['Valid invoice', 'One accepted record with exact totals', 'UI result, workflow status, SQL values'],
+                ['Malformed XML', 'Clean rejection with zero partial writes', 'Validation error, logs, database record absence'],
+                ['Reserved characters and limits', 'Agreed escaping and boundary enforcement', 'Submitted payload vs persisted columns'],
+                ['Duplicate submission', 'Idempotent handling with no extra row', 'Reference ID and database row count'],
+                ['Interrupted processing', 'Recoverable, consistent workflow state', 'Logs and database snapshot before and after retry'],
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
+      <ClosingBand />
+    </>
+  );
 }

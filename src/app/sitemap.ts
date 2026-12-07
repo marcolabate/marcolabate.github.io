@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   '/',
   '/about/',
   '/selected-work/',
-  '/projects/',
+  '/qa-evidence/',
   '/case-studies/',
   '/beyond-game-qa/',
   '/contact/',

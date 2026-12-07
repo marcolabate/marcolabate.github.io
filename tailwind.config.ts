@@ -1,31 +1,27 @@
 import type { Config } from 'tailwindcss';
-export default { content: ['./src/**/*.{ts,tsx}'], theme: { extend: { colors: {
-  page:'rgb(var(--page-bg) / <alpha-value>)',
-  section:'rgb(var(--section-bg) / <alpha-value>)',
-  ink:'rgb(var(--page-bg) / <alpha-value>)',
-  panel:'rgb(var(--section-bg) / <alpha-value>)',
-  card:'rgb(var(--card-bg) / <alpha-value>)',
-  elevated:'rgb(var(--elevated-bg) / <alpha-value>)',
-  primary:'rgb(var(--text-primary) / <alpha-value>)',
-  secondary:'rgb(var(--text-secondary) / <alpha-value>)',
-  muted:'rgb(var(--text-muted) / <alpha-value>)',
-  line:'var(--border-color)',
-  cyan:'rgb(var(--accent) / <alpha-value>)',
-  cyanHover:'rgb(var(--accent-hover) / <alpha-value>)',
-  violet:'rgb(var(--accent-secondary) / <alpha-value>)',
-  buttonPrimary:'rgb(var(--button-primary-bg) / <alpha-value>)',
-  buttonPrimaryHover:'rgb(var(--button-primary-hover-bg) / <alpha-value>)',
-  buttonPrimaryText:'rgb(var(--button-primary-text) / <alpha-value>)',
-  buttonSecondary:'rgb(var(--button-secondary-bg) / <alpha-value>)',
-  buttonSecondaryText:'rgb(var(--button-secondary-text) / <alpha-value>)',
-  pill:'rgb(var(--pill-bg) / <alpha-value>)',
-  pillBorder:'var(--pill-border)',
-  nav:'rgb(var(--nav-bg) / <alpha-value>)',
-  focus:'rgb(var(--focus-ring) / <alpha-value>)',
-  heroPrimary:'rgb(var(--hero-text-primary) / <alpha-value>)',
-  heroSecondary:'rgb(var(--hero-text-secondary) / <alpha-value>)',
-  heroAccent:'rgb(var(--hero-accent) / <alpha-value>)',
-  field:'rgb(var(--field-bg) / <alpha-value>)',
-  disabled:'rgb(var(--disabled-bg) / <alpha-value>)',
-  disabledText:'rgb(var(--disabled-text) / <alpha-value>)'
- }, boxShadow: { glow: 'var(--shadow-glow)', card: 'var(--shadow-card)' } } }, plugins: [] } satisfies Config;
+
+export default {
+  content: ['./src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+      },
+      colors: {
+        canvas: 'var(--canvas)',
+        section: 'var(--section)',
+        surface: 'var(--surface)',
+        elevated: 'var(--surface-elevated)',
+        ink: 'var(--text-primary)',
+        secondary: 'var(--text-secondary)',
+        muted: 'var(--text-muted)',
+        accent: 'var(--accent)',
+        'accent-hover': 'var(--accent-hover)',
+        'on-accent': 'var(--on-accent)',
+        hairline: 'var(--border)',
+      },
+    },
+  },
+  plugins: [],
+} satisfies Config;
