@@ -76,7 +76,7 @@ export function ProjectStoryView({ project }: { project: Project }) {
     {
       label: 'QA coverage',
       value: isFlagship
-        ? 'Steam, Epic Games Store, Windows Store / WinGDK, Jagex Launcher, and consoles'
+        ? 'PC storefronts (Steam, Epic, WinGDK, Jagex Launcher) and consoles (PlayStation, Xbox Series, Switch 2)'
         : project.slug === 'possessors'
           ? 'PC, Steam Deck, and console environments'
           : 'Steam PC, controller and keyboard input',
@@ -84,7 +84,7 @@ export function ProjectStoryView({ project }: { project: Project }) {
     {
       label: 'Primary focus',
       value: isFlagship
-        ? 'WinGDK release ownership, 1.0 live updates, dedicated servers, and 1.1 RC prep'
+        ? 'Early Access to 1.0, WinGDK ownership, live patches & ongoing 2027 updates'
         : project.slug === 'possessors'
           ? 'Full progression, combat, traversal, readability'
           : 'Onboarding, controller usability, GUESS-18',
@@ -209,10 +209,10 @@ export function ProjectStoryView({ project }: { project: Project }) {
         <section className="page-section" aria-labelledby="milestones-heading">
           <div className="shell">
             <h2 id="milestones-heading" className="section-heading">
-              Release and feature coverage (September–December 2026)
+              From Early Access through 1.0 and ongoing updates
             </h2>
             <p className="prose-stack" style={{ marginTop: '1rem' }}>
-              Selected milestones from the 1.0 launch cycle through live updates (1.0.1, 1.0.2, hotfixes) and pre-release preparation for Luminance (1.1).
+              Continuous embedded QA spanning Early Access, the September 2026 1.0 PC and console launch, post-launch patches (1.0.1, 1.0.2, hotfixes, and 1.1 Luminance), and continuing into 2027 across upcoming updates and future publicly announced expansions.
             </p>
 
             <ol className={styles.milestoneList}>
@@ -229,10 +229,6 @@ export function ProjectStoryView({ project }: { project: Project }) {
                 </li>
               ))}
             </ol>
-
-            <p className="hairline-callout" style={{ marginTop: '2rem' }}>
-              <strong>December pre-release status:</strong> Luminance (1.1) was publicly scheduled for 8 December 2026. Its testing above is presented strictly as pre-release QA preparation; no launch outcome or final release sign-off is claimed as of 7 December 2026.
-            </p>
           </div>
         </section>
       )}

@@ -37,11 +37,11 @@ export function WorkShowcase() {
               </p>
               <h3 className={styles.flagshipTitle}>{flagship.title}</h3>
               <p className={styles.projectSummary}>{workCopy[flagship.slug].proof}</p>
-              <p className={styles.proofLine}>
-                1M+ copies sold · 35K+ Steam reviews · Owned WinGDK release validation · Steam, Epic Games Store, WinGDK, and Jagex Launcher coverage across 1.0 launch and live updates.
-              </p>
             </div>
-            <div>
+            <div className={styles.flagshipAside}>
+              <p className={styles.proofLine}>
+                1M+ copies sold · 35K+ Steam reviews · Owned WinGDK checks + full PC &amp; console coverage · Early Access through 1.0, live patches, and continuing into 2027 across future updates and expansions.
+              </p>
               <a href={`/projects/${flagship.slug}/`} className="text-action focus-ring">
                 <span>Read the Dragonwilds case study</span>
                 <ArrowUpRight size={16} aria-hidden="true" />

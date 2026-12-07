@@ -7,7 +7,7 @@ export function HeroStage() {
     <section aria-labelledby="hero-heading" className={styles.hero}>
       <div className={styles.heroBackdrop} aria-hidden="true">
         <img
-          src="/videos/qa-reel-cover.webp"
+          src="/videos/hero-ambient-poster.webp"
           alt=""
           width={1600}
           height={900}
@@ -21,10 +21,10 @@ export function HeroStage() {
           loop
           playsInline
           preload="metadata"
-          poster="/videos/qa-reel-cover.webp"
+          poster="/videos/hero-ambient-poster.webp"
         >
-          <source src="/videos/portfolio-trailer.webm" type="video/webm" />
-          <source src="/videos/portfolio-trailer.mp4" type="video/mp4" />
+          <source src="/videos/hero-ambient.webm" type="video/webm" />
+          <source src="/videos/hero-ambient.mp4" type="video/mp4" />
         </video>
       </div>
       <div className={styles.heroScrim} aria-hidden="true" />

@@ -16,9 +16,14 @@ export function ShowreelDialog({ buttonLabel = 'Watch QA showreel', className }:
 
   function openDialog() {
     dialogRef.current?.showModal();
-    videoRef.current?.play().catch(() => {
-      // Native video controls remain available if autoplay is prevented.
-    });
+    if (videoRef.current) {
+      videoRef.current.muted = false;
+      videoRef.current.volume = 1;
+      videoRef.current.currentTime = 0;
+      videoRef.current.play().catch(() => {
+        // Native video controls remain available if autoplay is prevented.
+      });
+    }
   }
 
   function handleClose() {
@@ -75,15 +80,15 @@ export function ShowreelDialog({ buttonLabel = 'Watch QA showreel', className }:
           className={styles.video}
           controls
           playsInline
-          preload="none"
-          poster="/videos/qa-reel-cover.webp"
-          aria-label="Gameplay montage of RuneScape: Dragonwilds, Possessor(s), and Don't Stop, Girlypop!"
+          preload="metadata"
+          poster="/videos/portfolio-trailer-poster.webp"
+          aria-label="42-second Game QA showreel featuring RuneScape: Dragonwilds, Possessor(s), and Don't Stop, Girlypop!"
         >
           <source src="/videos/portfolio-trailer.webm" type="video/webm" />
           <source src="/videos/portfolio-trailer.mp4" type="video/mp4" />
         </video>
         <p className={styles.dialogCaption}>
-          Selected footage from RuneScape: Dragonwilds, Possessor(s), and Don&apos;t Stop, Girlypop! (QA delivered via DAQA).
+          Selected footage from RuneScape: Dragonwilds, Possessor(s), and Don&apos;t Stop, Girlypop! Game footage and trademarks belong to their respective owners. Credited QA via DAQA.
         </p>
       </dialog>
     </>

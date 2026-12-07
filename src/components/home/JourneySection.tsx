@@ -34,7 +34,7 @@ const chapters: ReadonlyArray<Chapter> = [
     title: 'Stepping inside active development.',
     paragraphs: [
       'Through DAQA, my work shifted closer to the player experience and the teams building the game. Across thirty-plus playtesting and focus-testing engagements, including Possessor(s) and Don’t Stop, Girlypop!, I began translating onboarding friction, traversal readability, and controller usability into concrete findings.',
-      'Since 2025, working as Embedded Development QA on RuneScape: Dragonwilds (Jagex) brought that mindset directly into active production and the 1.0 launch cycle: owning the Windows GDK (WinGDK) build and release-validation workflow, testing across Steam, Epic Games Store, WinGDK, and the Jagex Launcher, validating dedicated servers and new content, and supporting live maintenance and 1.1 release-candidate preparation.',
+      'Since 2025, working as Embedded Development QA on RuneScape: Dragonwilds (Jagex) brought that mindset directly into active production from Early Access through the 1.0 launch, post-launch patches, and continuing into 2027 across upcoming updates and future expansions: owning the Windows GDK (WinGDK) workflow while running checks across all PC storefronts and console platforms, dedicated servers, and live release candidates.',
     ],
     takeaway: 'Good embedded QA is not a late gate. It is an ongoing conversation that protects player trust while features are still moving.',
   },

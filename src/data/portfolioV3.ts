@@ -34,7 +34,7 @@ export const workCopy: Record<string, { role: string; proof: string }> = {
   'runescape-dragonwilds': {
     role: 'Embedded Development QA via DAQA',
     proof:
-      'Owned Windows GDK release validation and contributed multi-storefront PC, dedicated-server, and live-update QA across the 1.0 launch cycle and 1.1 release preparation.',
+      'Embedded QA from Early Access through the 1.0 launch, live patches, and continuing into 2027 across future updates and expansions. Owned Windows GDK release validation and executed checks across all PC storefronts and console platforms.',
   },
   possessors: {
     role: 'Gameplay QA via DAQA',
@@ -50,12 +50,14 @@ export const workCopy: Record<string, { role: string; proof: string }> = {
 
 export const dragonContributionAreas: ReadonlyArray<ContributionArea> = [
   {
-    area: 'PC release QA',
-    detail: 'Steam, Epic Games Store, Windows Store / WinGDK, and Jagex Launcher.',
+    area: 'WinGDK & multi-platform QA',
+    detail:
+      'Owned Windows GDK (WinGDK) release validation, plus functional and release checks across Steam, Epic Games Store, Jagex Launcher, PlayStation, Xbox Series, and Nintendo Switch 2.',
   },
   {
-    area: 'Live maintenance',
-    detail: 'Hotfix checks, regression passes, Staging defect verification, and release-candidate testing.',
+    area: 'Early Access to 2027 roadmap',
+    detail:
+      'Continuous QA from Early Access through the 1.0 launch, hotfixes, 1.0.1/1.0.2/1.1 release candidates, and ongoing into 2027 across upcoming patches and future expansions.',
   },
   {
     area: 'Multiplayer',
@@ -73,18 +75,18 @@ export const dragonContributionAreas: ReadonlyArray<ContributionArea> = [
 
 export const dragonMilestones: ReadonlyArray<ProjectMilestone> = [
   {
-    period: 'September 2026',
-    phase: '1.0 Milestone',
-    title: 'Full launch context',
+    period: '2025 – September 2026',
+    phase: 'Early Access to 1.0 launch',
+    title: 'From Early Access builds to full multi-platform release',
     detail:
-      'RuneScape: Dragonwilds left Early Access on 15 September 2026 with Scorned Wilderness and a simultaneous PC and console release. My embedded QA work continued directly into the post-launch live maintenance cycle.',
+      'Supported active Early Access development, regression coverage, and release validation leading into the 15 September 2026 full 1.0 launch (Scorned Wilderness) across PC storefronts and console platforms.',
   },
   {
     period: '6–16 October 2026',
     phase: '1.0.1 and hotfixes',
-    title: 'PC release checks and storefront investigation',
+    title: 'Multi-platform release checks and storefront investigation',
     detail:
-      'Executed release verification across Steam, Epic Games Store, and WinGDK, reporting UI and gameplay defects. Investigated a storefront startup failure and separated entitlement and access validation from a conventional application crash, alongside ongoing WinGDK hotfix coverage.',
+      'Executed release verification across Steam, Epic Games Store, WinGDK, and supported platforms, reporting UI and gameplay defects. Investigated a storefront startup failure and separated entitlement and access validation from a conventional application crash, alongside ongoing WinGDK hotfix coverage.',
   },
   {
     period: '19–20 October 2026',
@@ -96,7 +98,7 @@ export const dragonMilestones: ReadonlyArray<ProjectMilestone> = [
   {
     period: '2–20 November 2026',
     phase: 'Live maintenance and DLC',
-    title: 'Dedicated servers and multi-store PC validation',
+    title: 'Dedicated servers and multi-store validation',
     detail:
       'Performed dedicated-server gameplay and progression checks and reported reproducible findings. Completed release validation across all four PC distribution environments on 4 November, alongside Fog of War regression, DLC entitlement checks, and WinGDK installation and package preparation.',
   },
@@ -107,17 +109,24 @@ export const dragonMilestones: ReadonlyArray<ProjectMilestone> = [
     detail:
       'Contributed to Luminance (1.1) release-candidate checks, Staging fix verification, and functional/regression testing. Participated in a combat playtest, reviewed gameplay, UI, and controller issues, and verified additional fixes for upcoming updates.',
   },
+  {
+    period: 'Continuing into 2027',
+    phase: 'Ongoing patches & future expansions',
+    title: 'Long-term embedded QA on live updates and upcoming content',
+    detail:
+      'My embedded QA role continues into 2027, supporting ongoing live patches, multi-platform regression across PC and consoles, and future expansions and content updates as they are publicly announced.',
+  },
 ];
 
 export const dragonStories: QAStory[] = [
   {
     id: 'wingdk-storefronts',
-    title: 'Windows GDK and storefront QA',
-    status: 'Owned workflow · WinGDK & multi-store PC release checks',
+    title: 'Windows GDK and multi-platform QA',
+    status: 'Owned WinGDK workflow · PC storefronts & console release checks',
     outcome:
-      'Took ownership of Windows GDK (WinGDK) validation activities, including build and installation/package preparation, DLC entitlement verification, hotfix checks, and multi-storefront release coverage across Steam, Epic Games Store, Windows Store/WinGDK, and the Jagex Launcher.',
+      'Took ownership of Windows GDK (WinGDK) validation activities, including build and installation/package preparation, DLC entitlement verification, and hotfix checks, while also executing release, functional, and regression checks across Steam, Epic Games Store, the Jagex Launcher, PlayStation, Xbox Series, and Nintendo Switch 2.',
     risk:
-      'Storefront packaging, account authentication, or DLC entitlement failures can block players from launching or accessing paid content even when core game logic is healthy.',
+      'Storefront packaging, console platform differences, account authentication, or DLC entitlement failures can block players from launching or accessing content even when core gameplay logic is healthy.',
     signal:
       'During post-launch 1.0.1 checks, a storefront startup failure needed clear separation between an entitlement or platform-access block and a genuine application crash.',
     steps: [

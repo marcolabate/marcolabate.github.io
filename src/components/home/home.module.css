@@ -274,8 +274,8 @@
 }
 
 .flagship {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background-color: var(--surface);
@@ -298,9 +298,9 @@
 }
 
 .flagship .mediaFrame {
-  aspect-ratio: auto;
-  height: 100%;
-  min-height: 20rem;
+  aspect-ratio: 460 / 215;
+  height: auto;
+  min-height: 0;
 }
 
 .mediaFrame img {
@@ -316,11 +316,18 @@
 }
 
 .flagshipBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  align-items: end;
+  gap: 1.25rem 2.75rem;
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
+}
+
+.flagshipAside {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: clamp(1.75rem, 3.2vw, 2.75rem);
+  gap: 1rem;
+  align-items: flex-start;
 }
 
 .projectMeta {
@@ -345,9 +352,6 @@
 }
 
 .proofLine {
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
   color: var(--text-muted);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
@@ -356,7 +360,7 @@
 .duet {
   margin-top: clamp(1.25rem, 2.5vw, 2rem);
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.25rem, 2.5vw, 2rem);
 }
 
@@ -561,7 +565,7 @@
 
   .journeyGrid,
   .methodGrid,
-  .flagship,
+  .flagshipBody,
   .duet,
   .enterpriseBridge {
     grid-template-columns: minmax(0, 1fr);

@@ -30,10 +30,10 @@ const coverageCaveat = 'Platform references describe QA coverage or testing expo
 const engagementFacts: Record<string,ProjectFact[]> = {
  'runescape-dragonwilds':[
   {label:'Engagement',value:'Embedded Development QA via DAQA, supporting Jagex'},
-  {label:'Ownership highlight',value:'Windows GDK (WinGDK) build, package, and release-validation workflow'},
-  {label:'Period',value:'2025 – Present (1.0 launch cycle & live updates, Sep–Dec 2026)'},
-  {label:'PC storefronts',value:'Steam, Epic Games Store, Windows Store / WinGDK, Jagex Launcher'},
-  {label:'Coverage',value:'1.0 launch, live maintenance (1.0.1 / 1.0.2 / hotfixes), dedicated servers, and 1.1 release-candidate prep'},
+  {label:'Ownership highlight',value:'Windows GDK (WinGDK) build and release-validation workflow, plus checks across all PC storefronts and consoles'},
+  {label:'Period',value:'2025 – Present (continuing into 2027)'},
+  {label:'Platforms tested',value:'Steam, Epic Games Store, Windows Store / WinGDK, Jagex Launcher, PlayStation, Xbox Series, and Nintendo Switch 2'},
+  {label:'Lifecycle coverage',value:'Early Access, 1.0 PC & console launch, post-launch patches (1.0.1 / 1.0.2 / 1.1), and ongoing updates and future expansions into 2027'},
   {label:'Credit status',value:'Credited under DAQA'}
  ],
  possessors:[
@@ -58,7 +58,7 @@ const engagementFacts: Record<string,ProjectFact[]> = {
 // contribution areas, and phrased as QA support/contribution rather than
 // ownership of the title.
 const qaValueShown: Record<string,string> = {
- 'runescape-dragonwilds':'Provided embedded development QA support for RuneScape: Dragonwilds across its 1.0 launch cycle and subsequent live updates. Owned Windows GDK release-validation activities and contributed to PC storefront coverage across Steam, Epic Games Store, and the Jagex Launcher. Conducted functional, regression, and exploratory testing across gameplay, progression, dedicated servers, UI/UX, and new content, supporting release readiness through defect investigation, fix verification, and collaboration with developers.',
+ 'runescape-dragonwilds':'Embedded Development QA support for RuneScape: Dragonwilds continuously from Steam Early Access through its 1.0 PC and console launch, post-launch patches, and continuing into 2027 across upcoming updates and future expansions. Owned the Windows GDK (WinGDK) release-validation workflow while executing functional, regression, and release checks across all supported PC storefronts and console platforms (Steam, Epic Games Store, WinGDK, Jagex Launcher, PlayStation, Xbox Series, and Nintendo Switch 2).',
  possessors:'Demonstrates full-progression gameplay QA across the complete player journey, from onboarding through to late-game content. Coverage spanned combat, traversal, usability and readability through structured exploratory playtesting, clear issue reporting and follow-up fix validation on PC and Steam Deck. This contribution formed part of the project’s broader QA effort.',
  'dont-stop-girlypop':'Demonstrates UX-focused playtesting centered on the first-time player experience, onboarding clarity and controller usability. The contribution compared controller and keyboard input flows and translated player-facing friction into structured, actionable feedback supported by the GUESS-18 evaluation framework. This work formed part of the game’s gameplay and UX QA effort.'
 };
@@ -82,20 +82,20 @@ const publicMetrics: Record<string,ProjectMetric[]> = {
 };
 const projectContentOverrides: Partial<Record<string,Pick<Project,'summary'|'responsibilities'|'testingActivities'>>> = {
  'runescape-dragonwilds':{
-  summary:'Supported the transition of RuneScape: Dragonwilds from full 1.0 launch (15 September 2026) into live maintenance and pre-release validation for the Luminance (1.1) update. Owned the Windows GDK (WinGDK) build and release-validation workflow while contributing multi-storefront PC coverage across Steam, Epic Games Store, Windows Store/WinGDK, and the Jagex Launcher. Combined hands-on feature QA, dedicated-server progression checks, crash and startup investigations, and Staging fix verification with clear, reproducible defect reporting.',
+  summary:'Embedded Development QA support for RuneScape: Dragonwilds continuously from Early Access through the full 1.0 launch (15 September 2026), live maintenance updates (1.0.1, 1.0.2, hotfixes, and 1.1 Luminance), and continuing into 2027 across upcoming patches and future publicly announced expansions. Owned the Windows GDK (WinGDK) build and release-validation workflow while contributing cross-platform checks across all supported PC storefronts (Steam, Epic Games Store, WinGDK, Jagex Launcher) and console environments (PlayStation, Xbox Series, Nintendo Switch 2).',
   responsibilities:[
-   'Owned Windows GDK (WinGDK) build, installation/package preparation, hotfix coverage, and release-validation activities.',
-   'Executed multi-storefront PC release checks across Steam, Epic Games Store, Windows Store/WinGDK, and the Jagex Launcher.',
-   'Supported live maintenance across 1.0.1, 1.0.2, and hotfix cycles through regression passes, Staging fix verification, and release-candidate checks.',
-   'Conducted dedicated-server gameplay, progression, Fog of War regression, and multiplayer stability testing.',
+   'Supported embedded Development QA continuously from Steam Early Access through the 1.0 PC and console launch, live maintenance, and continuing into 2027 for upcoming patches and future expansions.',
+   'Owned the Windows GDK (WinGDK) build, installation/package preparation, hotfix coverage, and release-validation workflow.',
+   'Executed cross-platform release, functional, and regression checks across all PC storefronts (Steam, Epic Games Store, Windows Store/WinGDK, Jagex Launcher) and console platforms (PlayStation, Xbox Series, Nintendo Switch 2).',
+   'Supported live update cycles (1.0.1, 1.0.2, hotfixes, and 1.1 Luminance) through Staging fix verification, regression passes, and release-candidate validation.',
+   'Conducted dedicated-server gameplay, shared-world progression, Fog of War regression, and multiplayer stability testing.',
    'Validated equipment, vendor and crafting data (weapons, armour, recipes, costs, upgrade items), DLC entitlements, and Journal presentation (descriptions, icons, images).',
-   'Investigated storefront startup failures, crash logs, and build-specific anomalies, distinguishing entitlement or access issues from application crashes.',
-   'Participated in combat playtests, reviewed controller and UI/UX edge cases, and supported pre-release 1.1 (Luminance) candidate validation.'
+   'Investigated storefront startup failures, crash logs, and build-specific anomalies, distinguishing entitlement or access issues from application crashes, alongside combat playtests and controller/UI reviews.'
   ],
   testingActivities:[
-   'Windows GDK (WinGDK) build and release validation',
-   'Multi-storefront PC checks (Steam, Epic Games Store, WinGDK, Jagex Launcher)',
-   'Live maintenance, hotfix verification, and release-candidate testing',
+   'Windows GDK (WinGDK) build and release validation ownership',
+   'Cross-platform QA across PC storefronts (Steam, EGS, WinGDK, Jagex Launcher) and consoles (PS5, Xbox Series, Switch 2)',
+   'Continuous Early Access, 1.0 launch, live patch, and ongoing 2027 update/expansion coverage',
    'Dedicated-server gameplay, progression, and stability checks',
    'Equipment, crafting, vendor data, and Journal consistency validation',
    'DLC entitlement and storefront startup failure investigation',
