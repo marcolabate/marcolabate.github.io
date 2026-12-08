@@ -1,93 +1,46 @@
 import { ArrowUpRight } from 'lucide-react';
 import type { Project } from '@/types/project';
 import {
-  dragonContributionAreas,
-  dragonMilestones,
-  dragonStories,
-  secondaryStories,
+  dragonUpdateSlides,
+  gameplayStills,
+  projectRolePillars,
   workCopy,
-  type QAStory,
 } from '@/data/portfolioV3';
 import {
   ClosingBand,
-  EditorialTable,
   MetadataStrip,
   PageLead,
-  StepSequence,
 } from '@/components/editorial/EditorialPrimitives';
 import { YouTubeEmbed } from '@/components/ui/YouTubeEmbed';
+import { UpdateShowcaseCarousel } from './UpdateShowcaseCarousel';
 import styles from './caseStudies.module.css';
-
-function StoryChapter({ story, index }: { story: QAStory; index: number }) {
-  return (
-    <article id={story.id} className={styles.storySection}>
-      <div className={styles.storyHeader}>
-        <h2 className="section-heading">
-          <span className="tabular" style={{ color: 'var(--accent)', marginRight: '0.6rem' }}>
-            {index + 1}.
-          </span>
-          {story.title}
-        </h2>
-        <p className={styles.storyStatus}>{story.status}</p>
-      </div>
-
-      <div className="editorial-split">
-        <div className={`surface-panel ${styles.outcomePanel}`}>
-          <h3>Outcome</h3>
-          <p>{story.outcome}</p>
-        </div>
-        <div className="surface-panel">
-          <h3>Quality risk</h3>
-          <p>{story.risk}</p>
-        </div>
-      </div>
-
-      <div className={styles.storyBlock}>
-        <h3 className={styles.subHeading}>Initial signal</h3>
-        <p className="prose-stack">{story.signal}</p>
-      </div>
-
-      <div className={styles.storyBlock}>
-        <h3 className={styles.subHeading}>Investigation flow</h3>
-        <StepSequence steps={story.steps} />
-      </div>
-
-      <div className={styles.storyBlock}>
-        <h3 className={styles.subHeading}>Evidence structure</h3>
-        <EditorialTable caption={story.evidenceTitle} headers={story.headers} rows={story.rows} />
-      </div>
-
-      <div className={styles.storyBlock}>
-        <h3 className={styles.subHeading}>Verification and resolution</h3>
-        <p className="prose-stack">{story.verification}</p>
-      </div>
-    </article>
-  );
-}
 
 export function ProjectStoryView({ project }: { project: Project }) {
   const isFlagship = project.slug === 'runescape-dragonwilds';
-  const stories = isFlagship ? dragonStories : [secondaryStories[project.slug]];
   const copy = workCopy[project.slug];
+  const pillars = projectRolePillars[project.slug] ?? [];
 
   const metadata = [
-    { label: 'Role and partner', value: copy.role },
-    { label: 'Developer and publisher', value: project.attribution ?? project.projectType },
+    { label: 'Role', value: copy.role },
     {
-      label: 'QA coverage',
+      label: 'Period',
       value: isFlagship
-        ? 'PC storefronts (Steam, Epic, WinGDK, Jagex Launcher) and consoles (PlayStation, Xbox Series, Switch 2)'
+        ? 'Jul 2025 – Present (continuing into 2027)'
         : project.slug === 'possessors'
-          ? 'PC, Steam Deck, and console environments'
-          : 'Steam PC, controller and keyboard input',
+          ? '2024 – 2025'
+          : '2025 – 2026',
     },
     {
-      label: 'Primary focus',
+      label: 'Platforms',
       value: isFlagship
-        ? 'Early Access to 1.0, WinGDK ownership, live patches & ongoing 2027 updates'
+        ? 'PC ownership (WinGDK) + all PC storefronts & consoles'
         : project.slug === 'possessors'
-          ? 'Full progression, combat, traversal, readability'
-          : 'Onboarding, controller usability, GUESS-18',
+          ? 'PC, Steam Deck, and console environments'
+          : 'Steam PC (controller & keyboard)',
+    },
+    {
+      label: 'Developer & publisher',
+      value: project.attribution ?? project.projectType,
     },
   ];
 
@@ -126,12 +79,6 @@ export function ProjectStoryView({ project }: { project: Project }) {
             </figcaption>
           </figure>
 
-          {project.gameDescription && (
-            <p className="prose-stack" style={{ marginTop: '2rem' }}>
-              {project.gameDescription}
-            </p>
-          )}
-
           {project.publicMetrics && project.publicMetrics.length > 0 && (
             <div className={styles.metricsRow} aria-label="Public release metrics">
               {project.publicMetrics.map((metric) => (
@@ -153,107 +100,75 @@ export function ProjectStoryView({ project }: { project: Project }) {
         </div>
       </section>
 
-      <section className="page-section-alt" aria-labelledby="contributions-heading">
-        <div className="shell editorial-split">
-          <div>
-            <h2 id="contributions-heading" className="section-heading">
-              My QA contribution.
+      {isFlagship ? (
+        <section className="page-section-alt" aria-labelledby="updates-showcase-heading">
+          <div className="shell">
+            <h2 id="updates-showcase-heading" className="section-heading">
+              The Kuldra Saga, 1.0 launch, and beyond.
             </h2>
-            {project.qaValueShown && (
-              <p className="prose-stack" style={{ marginTop: '1.25rem' }}>
-                {project.qaValueShown}
-              </p>
-            )}
-            {isFlagship && (
-              <p className="prose-stack" style={{ marginTop: '1rem' }}>
-                This work demonstrates embedded QA ownership beyond logging individual bugs: combining platform-specific release knowledge, systematic content coverage, player-impact assessment, and technical investigation inside an active live game development environment.
-              </p>
-            )}
+            <p className="prose-stack" style={{ marginTop: '0.85rem' }}>
+              Joined in July 2025 and supported every major content update through the September 2026 1.0 release, Luminance (1.1), and ongoing 2027 content.
+            </p>
+            <UpdateShowcaseCarousel slides={dragonUpdateSlides} />
           </div>
-          <div>
-            <h3 className={styles.subHeading}>Key responsibilities</h3>
-            <ul className="editorial-list">
-              {project.responsibilities.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {isFlagship && (
-          <div className="shell" style={{ marginTop: '2.75rem' }}>
-            <h3 className={styles.subHeading}>Key contribution areas</h3>
-            <div className={styles.gridThree} style={{ marginTop: '1rem' }}>
-              {dragonContributionAreas.map((item) => (
-                <div key={item.area} className="surface-panel">
-                  <p className={styles.accentLabel}>{item.area}</p>
-                  <p>{item.detail}</p>
-                </div>
-              ))}
+        </section>
+      ) : (
+        gameplayStills[project.slug] && (
+          <section className="page-section-alt" aria-labelledby="gameplay-still-heading">
+            <div className="shell">
+              <h2 id="gameplay-still-heading" className="section-heading">
+                In-game focus
+              </h2>
+              <figure className={styles.banner} style={{ marginTop: '1.5rem' }}>
+                <img
+                  src={gameplayStills[project.slug]}
+                  alt={`${project.title} gameplay frame`}
+                  width={1280}
+                  height={720}
+                  loading="lazy"
+                  style={{ aspectRatio: '16 / 9' }}
+                />
+                <figcaption>
+                  <span>{project.gameDescription}</span>
+                </figcaption>
+              </figure>
             </div>
-          </div>
-        )}
+          </section>
+        )
+      )}
 
-        <div className="shell" style={{ marginTop: '2.5rem' }}>
-          <p className="hairline-callout">
-            <strong>Scope and confidentiality:</strong>{' '}
+      <section className="page-section" aria-labelledby="role-glance-heading">
+        <div className="shell">
+          <h2 id="role-glance-heading" className="section-heading">
+            My role at a glance
+          </h2>
+
+          <div className={styles.gridThree} style={{ marginTop: '1.75rem' }}>
+            {pillars.map((pillar) => (
+              <article key={pillar.title} className="surface-panel">
+                <h3>{pillar.title}</h3>
+                <p>{pillar.body}</p>
+              </article>
+            ))}
+          </div>
+
+          <p className="hairline-callout" style={{ marginTop: '2rem' }}>
+            <strong>Attribution &amp; scope:</strong>{' '}
             {isFlagship
-              ? 'QA was delivered via DAQA as part of the wider QA effort supporting Jagex.'
-              : 'QA was delivered via DAQA as part of the wider QA effort.'}{' '}
-            Platform references describe testing exposure, not release availability. Internal identifiers, build numbers, bug counts, and unreleased details are intentionally omitted.
+              ? 'QA delivered via DAQA supporting Jagex Ltd as part of the wider development and QA team.'
+              : 'QA delivered via DAQA as part of the wider QA effort.'}{' '}
+            Platform mentions reflect QA testing coverage, and all examples stay within confidentiality boundaries.
           </p>
         </div>
       </section>
 
-      {isFlagship && (
-        <section className="page-section" aria-labelledby="milestones-heading">
-          <div className="shell">
-            <h2 id="milestones-heading" className="section-heading">
-              From Early Access through 1.0 and ongoing updates
-            </h2>
-            <p className="prose-stack" style={{ marginTop: '1rem' }}>
-              Continuous embedded QA spanning Early Access, the September 2026 1.0 PC and console launch, post-launch patches (1.0.1, 1.0.2, hotfixes, and 1.1 Luminance), and continuing into 2027 across upcoming updates and future publicly announced expansions.
-            </p>
-
-            <ol className={styles.milestoneList}>
-              {dragonMilestones.map((milestone) => (
-                <li key={milestone.title} className={styles.milestoneItem}>
-                  <div>
-                    <p className={styles.milestonePeriod}>{milestone.period}</p>
-                    <p className={styles.milestonePhase}>{milestone.phase}</p>
-                  </div>
-                  <div>
-                    <h3 className={styles.subHeading}>{milestone.title}</h3>
-                    <p className="prose-stack">{milestone.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )}
-
-      <section className={isFlagship ? 'page-section-alt' : 'page-section'}>
+      <section className="page-section-alt" aria-labelledby="trailer-heading">
         <div className="shell">
-          <h2 className="section-heading">
-            {isFlagship ? 'Technical QA highlights' : 'Methodology walkthrough'}
-          </h2>
-          <nav className={styles.jumpNav} style={{ marginTop: '1rem' }} aria-label="Case study sections">
-            {stories.map((story, index) => (
-              <a key={story.id} href={`#${story.id}`} className="focus-ring">
-                <span className={styles.jumpIndex}>{index + 1}.</span>
-                <span>{story.title}</span>
-              </a>
-            ))}
-          </nav>
-
-          {stories.map((story, index) => (
-            <StoryChapter key={story.id} story={story} index={index} />
-          ))}
-
           {project.trailer && (
-            <div style={{ marginTop: '3rem', maxWidth: '52rem' }}>
-              <h2 className="section-heading">Official trailer reference</h2>
+            <div style={{ maxWidth: '56rem' }}>
+              <h2 id="trailer-heading" className="section-heading">
+                Official trailer
+              </h2>
               <YouTubeEmbed
                 youtubeId={project.trailer.youtubeId}
                 title={project.trailer.title}
@@ -263,12 +178,12 @@ export function ProjectStoryView({ project }: { project: Project }) {
             </div>
           )}
 
-          <div style={{ marginTop: '3rem', paddingTop: '2.5rem', borderTop: '1px solid var(--border)' }}>
-            <h2 className="section-heading">See the investigation method in full detail.</h2>
-            <p className="prose-stack" style={{ marginTop: '0.85rem' }}>
-              Explore a complete fictional bug report, feature test matrix, single-variable isolation log, and regression checklist.
+          <div style={{ marginTop: '3rem', paddingTop: '2.25rem', borderTop: '1px solid var(--border)' }}>
+            <h2 className="section-heading">Want to see my QA workflow in detail?</h2>
+            <p className="prose-stack" style={{ marginTop: '0.75rem' }}>
+              Explore a worked bug report, single-variable isolation matrix, and regression checklist in QA Evidence.
             </p>
-            <a href="/qa-evidence/" className="text-action focus-ring" style={{ marginTop: '0.75rem' }}>
+            <a href="/qa-evidence/" className="text-action focus-ring" style={{ marginTop: '0.65rem' }}>
               <span>Open QA evidence</span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>

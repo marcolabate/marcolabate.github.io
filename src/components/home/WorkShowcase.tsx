@@ -40,7 +40,7 @@ export function WorkShowcase() {
             </div>
             <div className={styles.flagshipAside}>
               <p className={styles.proofLine}>
-                1M+ copies sold · 35K+ Steam reviews · Owned WinGDK checks + full PC &amp; console coverage · Early Access through 1.0, live patches, and continuing into 2027 across future updates and expansions.
+                Jul 2025 – Present · Kuldra Saga (Fellhollow → Luminance), 1.0 launch &amp; 2027 roadmap · 1M+ copies sold · 35K+ Steam reviews.
               </p>
               <a href={`/projects/${flagship.slug}/`} className="text-action focus-ring">
                 <span>Read the Dragonwilds case study</span>
