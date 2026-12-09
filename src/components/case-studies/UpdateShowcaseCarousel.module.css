@@ -115,7 +115,7 @@
 .thumbStrip {
   margin-top: 1rem;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--thumb-cols, 4), minmax(0, 1fr));
   gap: 0.65rem;
 }
 
@@ -198,7 +198,7 @@
   }
 
   .thumbStrip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--thumb-cols-tablet, 3), minmax(0, 1fr));
   }
 }
 

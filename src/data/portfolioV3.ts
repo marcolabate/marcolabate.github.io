@@ -10,15 +10,19 @@ export type UpdateSlide = {
   imageAlt: string;
 };
 
+export type ProjectShowcaseConfig = {
+  heading: string;
+  intro: string;
+  carouselLabel: string;
+  tablistLabel: string;
+  prevLabel: string;
+  nextLabel: string;
+  slides: ReadonlyArray<UpdateSlide>;
+};
+
 export type RolePillar = {
   title: string;
   body: string;
-};
-
-export const gameplayStills: Record<string, string> = {
-  'runescape-dragonwilds': '/videos/qa-reel-cover.webp',
-  possessors: '/videos/possessors-qa-still.webp',
-  'dont-stop-girlypop': '/videos/girlypop-qa-still.webp',
 };
 
 export const workCopy: Record<string, { role: string; proof: string }> = {
@@ -153,6 +157,173 @@ export const dragonUpdateSlides: ReadonlyArray<UpdateSlide> = [
     imageAlt: 'RuneScape: Dragonwilds Post 1.0 and 2027 official roadmap artwork',
   },
 ];
+
+export const possessorsSlides: ReadonlyArray<UpdateSlide> = [
+  {
+    id: 'possessors-combat',
+    date: 'Area 01',
+    phase: 'Gameplay QA',
+    shortTitle: 'Combat & weapons',
+    title: 'Combat feel and weapon utility',
+    summary:
+      'Validated melee pacing, primary and secondary weapon utility, and affix combinations across iterative builds.',
+    highlights: [
+      'Tracked hit-feedback, encounter rhythm, and late-game weapon balance',
+      'Tested affix synergies and combat edge cases across the full journey',
+      'Reported reproducible gameplay issues with clear player-impact notes',
+    ],
+    imageSrc: '/assets/images/projects/possessors-screens/combat.jpg',
+    imageAlt: 'Possessor(s) combat encounter with bright melee hit-flash in an overgrown ruin',
+  },
+  {
+    id: 'possessors-traversal',
+    date: 'Area 02',
+    phase: 'Exploration & UI',
+    shortTitle: 'Traversal & routes',
+    title: 'Ability-gated traversal and guidance',
+    summary:
+      'Checked environmental cues, route readability, and map orientation across ability-gated regions and backtracking loops.',
+    highlights: [
+      'Evaluated route comprehension and blocked-path visual cues',
+      'Reviewed map usability, markers, and completionist navigation',
+      'Validated PC, console, and Steam Deck playability and cloud saves',
+    ],
+    imageSrc: '/assets/images/projects/possessors-screens/traversal.jpg',
+    imageAlt: 'Possessor(s) side-scrolling traversal through a flooded, rain-soaked city',
+  },
+  {
+    id: 'possessors-narrative',
+    date: 'Area 03',
+    phase: 'Narrative & Lore',
+    shortTitle: 'Narrative & dialogue',
+    title: 'Narrative flow and lore continuity',
+    summary:
+      'Reviewed dialogue triggers, character portraits, cutscene sequencing, and previously discovered lore across progression updates.',
+    highlights: [
+      'Flagged dialogue repetition and trigger sequencing edge cases',
+      'Checked cutscene continuity and UI readability on handheld screens',
+      'Verified lore accessibility after progression milestones',
+    ],
+    imageSrc: '/assets/images/projects/possessors-screens/narrative.jpg',
+    imageAlt: 'Possessor(s) dialogue sequence showing character portrait UI and story text',
+  },
+  {
+    id: 'possessors-bosses',
+    date: 'Area 04',
+    phase: 'Late-game QA',
+    shortTitle: 'Boss arenas',
+    title: 'Boss mechanics and arena flow',
+    summary:
+      'Tested end-to-end boss encounters, attack telegraphs, difficulty curves, and post-fight reward collection flow.',
+    highlights: [
+      'Validated boss mechanics, arena readability, and encounter pacing',
+      'Tracked reward-collection flow and avoidable friction points',
+      'Followed up on fixes and balance adjustments across builds',
+    ],
+    imageSrc: '/assets/images/projects/possessors-screens/boss-arena.jpg',
+    imageAlt: 'Possessor(s) dark auditorium boss arena encounter against a towering screen-headed foe',
+  },
+];
+
+export const girlypopSlides: ReadonlyArray<UpdateSlide> = [
+  {
+    id: 'girlypop-hud',
+    date: 'Area 01',
+    phase: 'FTUE & HUD',
+    shortTitle: 'Onboarding & HUD',
+    title: 'First-time onboarding and HUD clarity',
+    summary:
+      'Evaluated the fresh-player journey from the first minutes, checking goal clarity, visual indicators, and early pacing.',
+    highlights: [
+      'Assessed first-time comprehension and progressive onboarding cues',
+      'Checked HUD readability, speed multiplier feedback, and weapon presentation',
+      'Consolidated observations with GUESS-18 evaluation criteria',
+    ],
+    imageSrc: '/assets/images/projects/girlypop-screens/hud-onboarding.jpg',
+    imageAlt: "Don't Stop, Girlypop! vibrant canyon scene with Y2K flip-phone HUD and speed multiplier",
+  },
+  {
+    id: 'girlypop-movement',
+    date: 'Area 02',
+    phase: 'Core Loop',
+    shortTitle: 'Movement & loop',
+    title: 'High-momentum core loop and pacing',
+    summary:
+      'Tested movement flow, weapon responsiveness, and audiovisual rhythm once combat momentum ramps up.',
+    highlights: [
+      'Evaluated core-loop engagement, movement speed, and combat clarity',
+      'Checked difficulty perception and pacing across early and mid runs',
+      'Balanced qualitative gameplay notes with reproducible QA steps',
+    ],
+    imageSrc: '/assets/images/projects/girlypop-screens/movement-loop.jpg',
+    imageAlt: "Don't Stop, Girlypop! high-speed canyon traversal and weapon crosshair view",
+  },
+  {
+    id: 'girlypop-prompts',
+    date: 'Area 03',
+    phase: 'Input & Prompts',
+    shortTitle: 'Input & prompts',
+    title: 'Controller vs keyboard prompts and combat',
+    summary:
+      'Completed full controller playthroughs alongside keyboard comparison checks to catch mapping gaps and prompt mismatches.',
+    highlights: [
+      'Validated full player journey using gamepad input alone',
+      'Flagged on-screen prompt mismatches between keyboard and controller',
+      'Tested ability triggers and close-range combat readability',
+    ],
+    imageSrc: '/assets/images/projects/girlypop-screens/combat-prompts.jpg',
+    imageAlt: "Don't Stop, Girlypop! close-range combat showing heart particle bursts and on-screen input prompt",
+  },
+  {
+    id: 'girlypop-menus',
+    date: 'Area 04',
+    phase: 'UX & Menus',
+    shortTitle: 'Menus & UX',
+    title: 'Menus, keybindings, and pause behavior',
+    summary:
+      'Reviewed customization menus, keybinding persistence across sessions, and pause-state control during active gameplay.',
+    highlights: [
+      'Checked menu navigation and shortcut prompts across input devices',
+      'Verified keybinding persistence and defaults behavior between sessions',
+      'Reviewed pause-state safety during menus and reading sequences',
+    ],
+    imageSrc: '/assets/images/projects/girlypop-screens/menus-customization.jpg',
+    imageAlt: "Don't Stop, Girlypop! dressup customization menu displaying fabric, colour, and shortcut controls",
+  },
+];
+
+export const projectShowcases: Record<string, ProjectShowcaseConfig> = {
+  'runescape-dragonwilds': {
+    heading: 'The Kuldra Saga, 1.0 launch, and beyond.',
+    intro:
+      'Joined in July 2025 and supported every major content update through the September 2026 1.0 release, Luminance (1.1), and ongoing 2027 content.',
+    carouselLabel: 'RuneScape: Dragonwilds major updates showcase',
+    tablistLabel: 'Select a major update',
+    prevLabel: 'Previous update',
+    nextLabel: 'Next update',
+    slides: dragonUpdateSlides,
+  },
+  possessors: {
+    heading: 'In-game QA showcase',
+    intro:
+      'Official Steam gameplay highlights showing the core areas covered during full-progression playthroughs across PC, console environments, and Steam Deck.',
+    carouselLabel: 'Possessor(s) gameplay QA showcase',
+    tablistLabel: 'Select a Possessor(s) QA focus area',
+    prevLabel: 'Previous screenshot',
+    nextLabel: 'Next screenshot',
+    slides: possessorsSlides,
+  },
+  'dont-stop-girlypop': {
+    heading: 'In-game QA & UX showcase',
+    intro:
+      'Official Steam gameplay highlights covering first-time onboarding, core-loop movement, controller vs keyboard prompts, and menu usability.',
+    carouselLabel: "Don't Stop, Girlypop! gameplay and UX QA showcase",
+    tablistLabel: "Select a Don't Stop, Girlypop! QA focus area",
+    prevLabel: 'Previous screenshot',
+    nextLabel: 'Next screenshot',
+    slides: girlypopSlides,
+  },
+};
 
 export const projectRolePillars: Record<string, ReadonlyArray<RolePillar>> = {
   'runescape-dragonwilds': [

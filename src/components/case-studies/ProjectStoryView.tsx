@@ -1,9 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 import type { Project } from '@/types/project';
 import {
-  dragonUpdateSlides,
-  gameplayStills,
   projectRolePillars,
+  projectShowcases,
   workCopy,
 } from '@/data/portfolioV3';
 import {
@@ -19,6 +18,7 @@ export function ProjectStoryView({ project }: { project: Project }) {
   const isFlagship = project.slug === 'runescape-dragonwilds';
   const copy = workCopy[project.slug];
   const pillars = projectRolePillars[project.slug] ?? [];
+  const showcase = projectShowcases[project.slug];
 
   const metadata = [
     { label: 'Role', value: copy.role },
@@ -100,41 +100,24 @@ export function ProjectStoryView({ project }: { project: Project }) {
         </div>
       </section>
 
-      {isFlagship ? (
-        <section className="page-section-alt" aria-labelledby="updates-showcase-heading">
+      {showcase && (
+        <section className="page-section-alt" aria-labelledby="project-showcase-heading">
           <div className="shell">
-            <h2 id="updates-showcase-heading" className="section-heading">
-              The Kuldra Saga, 1.0 launch, and beyond.
+            <h2 id="project-showcase-heading" className="section-heading">
+              {showcase.heading}
             </h2>
             <p className="prose-stack" style={{ marginTop: '0.85rem' }}>
-              Joined in July 2025 and supported every major content update through the September 2026 1.0 release, Luminance (1.1), and ongoing 2027 content.
+              {showcase.intro}
             </p>
-            <UpdateShowcaseCarousel slides={dragonUpdateSlides} />
+            <UpdateShowcaseCarousel
+              slides={showcase.slides}
+              carouselLabel={showcase.carouselLabel}
+              tablistLabel={showcase.tablistLabel}
+              prevLabel={showcase.prevLabel}
+              nextLabel={showcase.nextLabel}
+            />
           </div>
         </section>
-      ) : (
-        gameplayStills[project.slug] && (
-          <section className="page-section-alt" aria-labelledby="gameplay-still-heading">
-            <div className="shell">
-              <h2 id="gameplay-still-heading" className="section-heading">
-                In-game focus
-              </h2>
-              <figure className={styles.banner} style={{ marginTop: '1.5rem' }}>
-                <img
-                  src={gameplayStills[project.slug]}
-                  alt={`${project.title} gameplay frame`}
-                  width={1280}
-                  height={720}
-                  loading="lazy"
-                  style={{ aspectRatio: '16 / 9' }}
-                />
-                <figcaption>
-                  <span>{project.gameDescription}</span>
-                </figcaption>
-              </figure>
-            </div>
-          </section>
-        )
       )}
 
       <section className="page-section" aria-labelledby="role-glance-heading">

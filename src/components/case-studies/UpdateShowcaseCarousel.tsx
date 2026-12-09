@@ -1,13 +1,31 @@
 'use client';
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useState, type KeyboardEvent } from 'react';
+import { useState, type CSSProperties, type KeyboardEvent } from 'react';
 import type { UpdateSlide } from '@/data/portfolioV3';
 import styles from './UpdateShowcaseCarousel.module.css';
 
-export function UpdateShowcaseCarousel({ slides }: { slides: ReadonlyArray<UpdateSlide> }) {
+type UpdateShowcaseCarouselProps = {
+  slides: ReadonlyArray<UpdateSlide>;
+  carouselLabel?: string;
+  tablistLabel?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+};
+
+export function UpdateShowcaseCarousel({
+  slides,
+  carouselLabel = 'Project visual showcase',
+  tablistLabel = 'Select a highlight',
+  prevLabel = 'Previous slide',
+  nextLabel = 'Next slide',
+}: UpdateShowcaseCarouselProps) {
   const [active, setActive] = useState(0);
   const current = slides[active];
+  const thumbStripStyle = {
+    '--thumb-cols': slides.length,
+    '--thumb-cols-tablet': slides.length <= 4 ? 2 : 3,
+  } as CSSProperties;
 
   function goTo(index: number) {
     setActive((index + slides.length) % slides.length);
@@ -38,7 +56,7 @@ export function UpdateShowcaseCarousel({ slides }: { slides: ReadonlyArray<Updat
   }
 
   return (
-    <div className={styles.carousel} aria-roledescription="carousel" aria-label="RuneScape: Dragonwilds major updates showcase">
+    <div className={styles.carousel} aria-roledescription="carousel" aria-label={carouselLabel}>
       <div className={styles.stage}>
         <div className={styles.frame}>
           <img
@@ -54,7 +72,7 @@ export function UpdateShowcaseCarousel({ slides }: { slides: ReadonlyArray<Updat
               type="button"
               onClick={() => goTo(active - 1)}
               className={`focus-ring ${styles.arrowButton}`}
-              aria-label="Previous update"
+              aria-label={prevLabel}
             >
               <ChevronLeft size={20} aria-hidden="true" />
             </button>
@@ -62,7 +80,7 @@ export function UpdateShowcaseCarousel({ slides }: { slides: ReadonlyArray<Updat
               type="button"
               onClick={() => goTo(active + 1)}
               className={`focus-ring ${styles.arrowButton}`}
-              aria-label="Next update"
+              aria-label={nextLabel}
             >
               <ChevronRight size={20} aria-hidden="true" />
             </button>
@@ -99,8 +117,9 @@ export function UpdateShowcaseCarousel({ slides }: { slides: ReadonlyArray<Updat
 
       <div
         className={styles.thumbStrip}
+        style={thumbStripStyle}
         role="tablist"
-        aria-label="Select a major update"
+        aria-label={tablistLabel}
         onKeyDown={handleTabKeyDown}
       >
         {slides.map((slide, index) => (
