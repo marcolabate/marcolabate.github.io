@@ -42,10 +42,10 @@ const chapters: ReadonlyArray<Chapter> = [
     id: 'chapter-data',
     period: '2023–Present',
     org: 'IBM · Kosmoy · TXT Group',
-    scope: 'Enterprise UAT, Agile QA ownership, Oracle SQL, and XML',
+    scope: 'Enterprise UAT, QA/security/process lead, Oracle SQL, and XML',
     title: 'Verifying beneath the interface.',
     paragraphs: [
-      'Alongside game QA, I took on enterprise software consulting across banking, finance, and AI-platform teams for clients including BPER Banca and Edenred. At IBM, Kosmoy, and TXT Group, I designed UAT testbooks, helped shape QA processes from scratch, and inspected backend workflows directly.',
+      'Alongside game QA, I took on enterprise software consulting across banking, finance, and AI-platform teams for clients including BPER Banca and Edenred. At IBM and TXT Group I designed UAT testbooks and verified backend workflows, while at Kosmoy I built the QA function from scratch and grew into Senior QA, Security Testing & Process Quality Lead.',
       'Checking Oracle SQL tables, PL/SQL states, and XML payloads reinforced a habit I carry back into every game build: an interface saying "success" is only one signal. Real confidence comes from comparing what the user sees with what the underlying system actually stored.',
     ],
     takeaway: 'Combining game-feel intuition with backend data verification lets me isolate faults faster and hand developers cleaner evidence.',

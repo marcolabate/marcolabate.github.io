@@ -4,12 +4,18 @@ export type SoftwareQaSection = {
  points:string[];
 };
 
+export type RoleProgressionStep = {
+ title:string;
+ period:string;
+};
+
 export type SoftwareQaExperience = {
  companyName:string;
  logoSrc:string;
  logoAlt:string;
  fallbackInitials:string;
  role:string;
+ roleProgression?:RoleProgressionStep[];
  engagementType:string;
  date:string;
  tags:string[];
@@ -35,12 +41,23 @@ export const softwareQaExperience: SoftwareQaExperience[] = [
   logoSrc:'/assets/company-logos/kosmoy.svg',
   logoAlt:'Kosmoy logo',
   fallbackInitials:'K',
-  role:'Senior QA Consultant',
+  role:'Senior QA, Security Testing & Process Quality Lead',
+  roleProgression:[
+   {title:'Senior QA, Security Testing & Process Quality Lead',period:'Sep 2026 – Present'},
+   {title:'Senior QA Lead',period:'Jun 2025 – Present'}
+  ],
   engagementType:'Freelance / consulting engagement · ongoing',
   date:'Jun 2025 – Present',
-  tags:['QA Ownership','Agile','Exploratory Testing','Jira','Process Building'],
-  description:'Primary QA reference inside an Agile engineering team, helping define the QA process from scratch through risk-based testing, exploratory strategy, Jira-based coverage, bug intake, documentation improvements and system-level validation.',
-  bullets:['QA process definition','Risk-based test planning','Exploratory and integration testing','Jira-based test coverage','Bug intake and defect lifecycle management','Documentation and quality process improvements']
+  tags:['QA & Security Lead','Process Quality','OWASP ZAP','ISO Readiness','Xray'],
+  description:'Sole QA owner on an AI-powered modular platform. Built the QA function from scratch in June 2025 and expanded scope in September 2026 across platform security testing, release readiness, and company-wide process quality.',
+  bullets:[
+   'Final UAT sign-off and release gate before every platform rollout',
+   'Built and run security testing: OWASP ZAP, dependency and API scans, and multi-tenant isolation',
+   'Enterprise identity and cost governance QA: RBAC/ABAC, SSO, audit logging, and FinOps',
+   'Leading the company-wide quality system: process documentation, delivery map with quality gates, role/access mapping, and ISO-based gap analysis for regulated-customer audit readiness',
+   'Xray test management and API-first automation with AI-assisted test derivation',
+   'End-to-end QA process design, AI failure-mode exploratory testing, and UX/UI friction reviews'
+  ]
  },
  {
   companyName:'TXT Group',
@@ -48,8 +65,8 @@ export const softwareQaExperience: SoftwareQaExperience[] = [
   logoAlt:'TXT Group logo',
   fallbackInitials:'TXT',
   role:'Senior QA Finance Consultant',
-  engagementType:'Freelance / consulting engagement · ongoing',
-  date:'Mar 2026 – Present',
+  engagementType:'Freelance / consulting engagement · completed',
+  date:'Mar 2026 – Sep 2026',
   tags:['Finance','UAT','Oracle SQL','XML','Defect Analysis'],
   description:'Supported UAT, data validation and defect analysis for enterprise finance systems, focusing on accounting flows, electronic invoicing, Oracle SQL/PLSQL checks, XML validation and business-critical workflow verification.',
   bullets:['UAT test case design and execution','Oracle SQL and PL/SQL validation','XML, logs and workflow state checks','Finance and invoicing workflow testing','Defect reports with technical evidence and impact assessment']
@@ -68,9 +85,9 @@ export const softwareQaSections: SoftwareQaSection[] = [
   points:['Oracle SQL and PL/SQL checks','Data consistency validation','XML and log investigation','Workflow state verification','Controlled UAT dataset preparation','Technical evidence for defect analysis']
  },
  {
-  title:'QA Ownership & Process Building',
-  description:'Worked as a QA owner inside fast-moving Agile teams, helping define quality practices from scratch through risk-based planning, exploratory strategy, Jira-based coverage, bug intake, documentation improvements and early validation of complex system behavior.',
-  points:['QA process definition','Risk-based testing','Exploratory testing strategy','Jira-based test coverage','Bug intake and defect lifecycle management','Documentation as part of product quality']
+  title:'QA Ownership, Security & Process Quality',
+  description:'Worked as sole QA, security testing, and process quality lead inside a fast-moving Agile AI-platform team, building quality practices from scratch and expanding into security testing, governance validation, company-wide ISO-aligned quality systems, Xray/API automation, and final UAT release sign-off.',
+  points:['End-to-end QA process definition and release gates','Company-wide quality system, delivery map, and ISO-based audit readiness','OWASP ZAP, dependency/API scans, and multi-tenant isolation','RBAC/ABAC, SSO, audit logging, and FinOps validation','Xray test management and API-first automation','AI failure-mode exploratory testing and UX/UI friction reviews']
  },
  {
   title:'Stakeholder Communication',

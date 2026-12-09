@@ -26,8 +26,8 @@ export const timeline: TimelineEntry[] = [
  {
   period: '2023 – Present',
   org: 'IBM · Kosmoy · TXT Group',
-  title: 'UAT, Regression & Data Validation',
-  shortTitle: 'Software QA',
-  detail: 'Software QA across banking, finance, enterprise and AI-platform environments for clients including BPER Banca and Edenred, covering UAT, regression, requirements validation, test case design, defect verification, SQL/data checks, XML validation and backend data investigation.'
+  title: 'Senior QA, Security & Process Quality Lead',
+  shortTitle: 'Software, Security & Process QA',
+  detail: 'Software QA across banking, finance, enterprise and AI-platform environments (IBM, TXT Group, and ongoing at Kosmoy as Senior QA, Security Testing & Process Quality Lead), covering UAT, OWASP ZAP security testing, RBAC/SSO governance, company-wide ISO-aligned quality systems, Xray and API-first automation, Oracle SQL/PLSQL, and XML data validation.'
  }
 ];

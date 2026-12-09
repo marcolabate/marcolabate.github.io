@@ -12,7 +12,7 @@ import styles from '@/components/case-studies/caseStudies.module.css';
 export const metadata = pageMeta({
   title: 'Enterprise Software QA',
   description:
-    'UAT, Oracle SQL, PL/SQL, XML, and Agile QA process building across banking, finance, and AI platforms.',
+    'UAT, security testing (OWASP ZAP), ISO-based process quality, Xray/API automation, Oracle SQL, PL/SQL, and XML across banking, finance, and AI platforms.',
   path: '/beyond-game-qa/',
 });
 
@@ -30,9 +30,9 @@ export default function BeyondGameQaPage() {
           <MetadataStrip
             items={[
               { label: 'Industries', value: 'Banking, finance, and AI platforms' },
-              { label: 'Roles', value: 'QA Consultant and Senior QA Consultant' },
-              { label: 'Platforms', value: 'Mobile, web, and enterprise workflows' },
-              { label: 'Technical checks', value: 'UAT, Oracle SQL, PL/SQL, XML, logs' },
+              { label: 'Roles', value: 'QA Consultant to Senior QA, Security & Process Quality Lead' },
+              { label: 'Platforms', value: 'AI platforms, enterprise workflows, mobile, and web' },
+              { label: 'Technical checks', value: 'UAT, OWASP ZAP, Xray/API, ISO readiness, SQL, XML' },
             ]}
           />
 
@@ -50,9 +50,50 @@ export default function BeyondGameQaPage() {
                     </span>
                   </div>
                   <h3>{exp.companyName}</h3>
-                  <p style={{ color: 'var(--accent)', fontSize: 'var(--text-sm)', fontWeight: 600, marginBottom: '0.75rem' }}>
-                    {exp.role}
-                  </p>
+                  {exp.roleProgression ? (
+                    <ol
+                      aria-label={`${exp.companyName} role progression`}
+                      style={{
+                        listStyle: 'none',
+                        margin: '0.35rem 0 0.9rem',
+                        padding: '0 0 0 0.85rem',
+                        borderLeft: '2px solid var(--accent)',
+                        display: 'grid',
+                        gap: '0.45rem',
+                      }}
+                    >
+                      {exp.roleProgression.map((step, index) => (
+                        <li key={step.title}>
+                          <span
+                            style={{
+                              display: 'block',
+                              color: index === 0 ? 'var(--accent)' : 'var(--text-primary)',
+                              fontSize: 'var(--text-sm)',
+                              fontWeight: 600,
+                              lineHeight: 1.3,
+                            }}
+                          >
+                            {step.title}
+                          </span>
+                          <span
+                            className="tabular"
+                            style={{
+                              display: 'block',
+                              color: 'var(--text-muted)',
+                              fontSize: 'var(--text-sm)',
+                              lineHeight: 1.3,
+                            }}
+                          >
+                            {step.period}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p style={{ color: 'var(--accent)', fontSize: 'var(--text-sm)', fontWeight: 600, marginBottom: '0.75rem' }}>
+                      {exp.role}
+                    </p>
+                  )}
                   <p>{exp.description}</p>
                   <ul className="editorial-list" style={{ marginTop: '1rem' }}>
                     {exp.bullets.map((bullet) => (
